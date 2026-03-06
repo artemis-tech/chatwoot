@@ -92,7 +92,7 @@ export function cleanSignature(signature) {
     const nodes = new MessageMarkdownTransformer(messageSchema).parse(
       signature
     );
-    return MessageMarkdownSerializer.serialize(nodes);
+    return MessageMarkdownSerializer.serialize(nodes).replaceAll("\\\n", "\n");
   } catch (e) {
     // eslint-disable-next-line no-console
     console.warn(e);
